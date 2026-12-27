@@ -1,0 +1,380 @@
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource-variable/manrope/wght.css";
+@import "@fontsource/marcellus/latin.css";
+@import "@fontsource/amiri/arabic-400.css";
+
+:root {
+  --night: #0f1c18;
+  --card: #16251f;
+  --gold: #d8bc82;
+  --text: #eee7d8;
+  --quiet: #b7b9ac;
+  --line: #2c3b34;
+
+  --heading: "Cormorant Garamond", Georgia, serif;
+  --body: "Manrope Variable", system-ui, sans-serif;
+  --caps: "Marcellus", Georgia, serif;
+  --arabic: "Amiri", "Traditional Arabic", serif;
+
+  --edge: clamp(1rem, 5vw, 4rem);
+  --gap: clamp(6rem, 14vw, 11rem);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--night);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  color: var(--text);
+  font: 400 1.0625rem/1.75 var(--body);
+}
+
+h1,
+h2,
+blockquote,
+dt {
+  font-family: var(--heading);
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.1rem, 4.5vw, 3rem);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--gold);
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--edge);
+  top: -5rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: var(--card);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Header */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem var(--edge);
+}
+
+.brand,
+.top nav a,
+.foot-name {
+  font-family: var(--caps);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.top nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.top nav a {
+  padding: 0.6rem 0;
+  font-size: 1.2rem;
+  color: var(--quiet);
+}
+
+.top nav a:hover {
+  color: var(--gold);
+}
+
+/* The arch: a doorway standing on the ground line of the page */
+
+.threshold {
+  padding: 0 var(--edge);
+  border-bottom: 1px solid var(--line);
+}
+
+.arch {
+  position: relative;
+  max-width: 48rem;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.arch-top {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  overflow: visible;
+}
+
+.arch-fill {
+  fill: var(--card);
+}
+
+.arch-line {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The legs start where the curve ends: 440 / 800 of the arch's width. */
+.arch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  top: calc(55cqw - 1px);
+  background: var(--card);
+  border: solid var(--gold);
+  border-width: 0 1px;
+}
+
+.arch-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 11cqw clamp(1.25rem, 6vw, 5rem) clamp(4rem, 8vw, 6rem);
+  text-align: center;
+}
+
+.star {
+  width: clamp(1.5rem, 4.7cqw, 2.25rem);
+  fill: var(--gold);
+}
+
+.name {
+  /* Keep the star well clear of the vowel marks, so it never reads as one of them. */
+  margin: 1.25rem 0 1rem;
+  color: var(--gold);
+  font: 400 clamp(4.5rem, 15cqw, 7.25rem) / 1.6 var(--arabic);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6.4vw, 4.25rem);
+}
+
+.lead {
+  max-width: 26rem;
+  margin: 1.25rem 0 2.25rem;
+  color: var(--quiet);
+  font-size: 1.125rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.95rem 2.25rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--night);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.button:hover {
+  background: var(--text);
+  color: var(--night);
+}
+
+.note {
+  margin-top: 1rem;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+/* Sections */
+
+.saying,
+.split,
+.pair,
+footer {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.saying {
+  max-width: 48rem;
+  padding: var(--gap) var(--edge);
+  text-align: center;
+}
+
+.saying blockquote {
+  margin-bottom: 2rem;
+  font-size: clamp(2.75rem, 8vw, 5rem);
+}
+
+.saying > p {
+  max-width: 34rem;
+  margin: 0 auto;
+  color: var(--quiet);
+}
+
+.salawat,
+.inline-ar {
+  font-family: var(--arabic);
+  font-size: 1.3em;
+  line-height: 1;
+}
+
+.split,
+.pair {
+  display: grid;
+  gap: 2.5rem clamp(2.5rem, 8vw, 7rem);
+  padding: 0 var(--edge);
+}
+
+.aside {
+  max-width: 24rem;
+  margin-top: 1.25rem;
+  color: var(--quiet);
+}
+
+.promises > div {
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.promises > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+dt {
+  color: var(--gold);
+  font-size: 1.75rem;
+}
+
+dd {
+  margin-top: 0.4rem;
+}
+
+.card {
+  align-items: center;
+  width: calc(100% - 2 * var(--edge));
+  max-width: 64rem;
+  margin: var(--gap) auto;
+  padding: clamp(2rem, 6vw, 4.5rem);
+  background: var(--card);
+  border-radius: 1.25rem;
+}
+
+.card p:not(.note),
+.pair p {
+  max-width: 34rem;
+  margin-top: 1rem;
+  color: var(--quiet);
+}
+
+.pair h2 {
+  font-size: 2rem;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: var(--gap);
+  padding: 2rem var(--edge) 3rem;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+.foot-name {
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+
+@media (min-width: 52rem) {
+  .split {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .card {
+    grid-template-columns: 3fr auto;
+  }
+
+  .card-action {
+    text-align: center;
+  }
+
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* One moment on load: the gold line rises to its point, then the star appears. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .arch-line {
+    animation: rise 1.4s 0.1s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  }
+
+  .star {
+    animation: appear 0.9s 1.3s ease-out backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes rise {
+  from {
+    clip-path: inset(100% -1px 0);
+  }
+  to {
+    clip-path: inset(-1px -1px 0);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
