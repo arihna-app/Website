@@ -36,7 +36,6 @@ test("the page keeps its privacy promise", async ({ page, context, baseURL }) =>
   await page.goto("/", { waitUntil: "networkidle" });
   expect(outside).toEqual([]);
   expect(await context.cookies()).toEqual([]);
-  expect(await page.locator("script").count()).toBe(0);
 });
 
 test("the four brand fonts load", async ({ page }) => {
@@ -74,4 +73,59 @@ test("the text follows the writing rules", async ({ page }) => {
   const text = await page.locator("body").innerText();
   expect(text).not.toMatch(/[-\u2013\u2014]/);
   expect(text).not.toMatch(/\p{Extended_Pictographic}/u);
+});
+
+test("the email field opens the beta form with the address filled in", async ({ page }) => {
+  let opened;
+  await page.route("https://docs.google.com/**", (route) => {
+    opened = new URL(route.request().url());
+    return route.fulfill({ body: "ok" });
+  });
+  await page.goto("/#beta");
+  const email = page.getByLabel("Your Gmail address");
+  await expect(email).toBeInViewport();
+
+  await email.fill("someone@example.com");
+  await email.press("Enter");
+  expect(opened).toBeUndefined();
+
+  await email.fill("someone@gmail.com");
+  await email.press("Enter");
+  await expect.poll(() => opened?.searchParams.get("entry.1475625274")).toBe("someone@gmail.com");
+  expect(opened.pathname).toContain("/viewform");
+});
+
+test("scrolling down moves the promises sideways until the last one shows", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const last = page.getByRole("heading", { name: "Nothing leaves your phone" });
+  const scrollTo = (end) =>
+    page.locator(".arcade").evaluate((el, end) => {
+      const top = el.getBoundingClientRect().top + scrollY;
+      scrollTo({ top: end ? top + el.offsetHeight - innerHeight : top, behavior: "instant" });
+    }, end);
+  await scrollTo(false);
+  await expect(last).not.toBeInViewport();
+  await scrollTo(true);
+  await expect(last).toBeInViewport({ ratio: 1 });
+});
+
+test("the grid lights up around the mouse", async ({ page }) => {
+  await page.goto("/");
+  await page.mouse.move(120, 300);
+  await page.mouse.move(140, 320);
+  await expect(page.locator(".threshold")).toHaveClass(/lit/);
+  await expect(page.locator(".grid-lit")).toHaveCSS("mask-image", /140px 320px/);
+});
+
+test("with reduced motion everything is shown and nothing is pinned", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator("html")).not.toHaveClass(/motion/);
+  await expect(page.locator(".beta-text")).toHaveCSS("opacity", "1");
+  expect(
+    await page
+      .locator(".stage")
+      .first()
+      .evaluate((el) => getComputedStyle(el).position),
+  ).toBe("relative");
 });

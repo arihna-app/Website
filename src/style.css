@@ -5,6 +5,7 @@
 
 :root {
   --night: #0f1c18;
+  --deep: #0a1311;
   --card: #16251f;
   --gold: #d8bc82;
   --text: #eee7d8;
@@ -28,7 +29,6 @@
 
 html {
   background: var(--night);
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -39,8 +39,7 @@ body {
 
 h1,
 h2,
-blockquote,
-dt {
+blockquote {
   font-family: var(--heading);
   font-weight: 500;
   line-height: 1.1;
@@ -87,6 +86,9 @@ a:hover {
 /* Header */
 
 .top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -125,17 +127,14 @@ a:hover {
   color: var(--gold);
 }
 
-/* The arch: a doorway standing on the ground line of the page */
+/* The arch, used for the doorway and for the row of promises */
 
-.threshold {
-  padding: 0 var(--edge);
-  border-bottom: 1px solid var(--line);
+.shapes {
+  position: absolute;
 }
 
 .arch {
   position: relative;
-  max-width: 48rem;
-  margin: 0 auto;
   container-type: inline-size;
 }
 
@@ -156,11 +155,11 @@ a:hover {
   fill: none;
   stroke: var(--gold);
   stroke-width: 1px;
-  vector-effect: non-scaling-stroke;
 }
 
 /* The legs start where the curve ends: 440 / 800 of the arch's width. */
-.arch::before {
+.doorway::before,
+.bay::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -175,29 +174,75 @@ a:hover {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 11cqw clamp(1.25rem, 6vw, 5rem) clamp(4rem, 8vw, 6rem);
   text-align: center;
+}
+
+/* Hero: a doorway standing on the ground line of the page */
+
+.threshold {
+  --x: 50%;
+  --y: 40%;
+}
+
+.threshold .stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 5.5rem var(--edge) 0;
+  overflow: clip;
+  border-bottom: 1px solid var(--line);
+}
+
+.threshold .arch {
+  width: min(48rem, 100%, 92svh);
+}
+
+.threshold .arch-body {
+  padding: 11cqw 1.25rem 2.5rem;
+}
+
+.doorway {
+  position: absolute;
+  inset: 0;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background: url("./grid.svg") center top;
+  opacity: 0.07;
+}
+
+.grid-lit {
+  opacity: 0;
+  transition: opacity 0.5s;
+  mask-image: radial-gradient(circle 17rem at var(--x) var(--y), #000, transparent);
+}
+
+.lit .grid-lit {
+  opacity: 0.55;
 }
 
 .star {
   width: clamp(1.5rem, 4.7cqw, 2.25rem);
+  aspect-ratio: 1;
   fill: var(--gold);
 }
 
 .name {
   /* Keep the star well clear of the vowel marks, so it never reads as one of them. */
-  margin: 1.25rem 0 1rem;
+  margin: 1.25rem 0 0.75rem;
   color: var(--gold);
-  font: 400 clamp(4.5rem, 15cqw, 7.25rem) / 1.6 var(--arabic);
+  font: 400 clamp(4.25rem, 15cqw, 7.25rem) / 1.6 var(--arabic);
 }
 
 h1 {
-  font-size: clamp(2.5rem, 6.4vw, 4.25rem);
+  font-size: clamp(2.4rem, 8.6cqw, 4.25rem);
 }
 
 .lead {
-  max-width: 26rem;
-  margin: 1.25rem 0 2.25rem;
+  margin: 1.1rem 0 1.9rem;
   color: var(--quiet);
   font-size: 1.125rem;
 }
@@ -224,28 +269,24 @@ h1 {
   font-size: 0.9375rem;
 }
 
-/* Sections */
-
-.saying,
-.split,
-.pair,
-footer {
-  max-width: 72rem;
-  margin: 0 auto;
-}
+/* The saying */
 
 .saying {
-  max-width: 48rem;
-  padding: var(--gap) var(--edge);
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 6rem var(--edge);
+  background: var(--card);
   text-align: center;
 }
 
 .saying blockquote {
-  margin-bottom: 2rem;
-  font-size: clamp(2.75rem, 8vw, 5rem);
+  max-width: 48rem;
+  margin-bottom: 2.5rem;
+  font-size: clamp(3.25rem, 10vw, 7rem);
 }
 
-.saying > p {
+.meaning {
   max-width: 34rem;
   margin: 0 auto;
   color: var(--quiet);
@@ -258,49 +299,233 @@ footer {
   line-height: 1;
 }
 
-.split,
-.pair {
-  display: grid;
-  gap: 2.5rem clamp(2.5rem, 8vw, 7rem);
+/* The promises: a row of arches to walk past */
+
+.arcade {
+  background: linear-gradient(var(--night), var(--deep));
+}
+
+.arcade .stage {
+  padding: 6rem 0 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.track,
+.arcade ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3rem clamp(1rem, 3vw, 3rem);
+}
+
+.track {
   padding: 0 var(--edge);
 }
 
-.aside {
+.arcade ul {
+  padding: 0;
+  list-style: none;
+}
+
+.arcade-intro {
+  max-width: 30rem;
+}
+
+.arcade-intro h2 {
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
+}
+
+.arcade-intro p {
   max-width: 24rem;
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
   color: var(--quiet);
 }
 
-.promises > div {
-  padding: 1.75rem 0;
-  border-top: 1px solid var(--line);
+.bay {
+  width: min(27rem, 82vw);
+  min-height: 28rem;
 }
 
-.promises > div:first-child {
-  padding-top: 0;
-  border-top: 0;
+.bay .arch-body {
+  justify-content: center;
+  height: 100%;
+  padding: 38cqw 2.25rem 2rem;
 }
 
-dt {
+h3 {
   color: var(--gold);
-  font-size: 1.75rem;
+  font: 500 clamp(2.1rem, 9.5cqw, 2.75rem) / 1.1 var(--heading);
+  text-wrap: balance;
 }
 
-dd {
-  margin-top: 0.4rem;
+.bay p {
+  margin-top: 1rem;
+  color: var(--quiet);
 }
 
-.card {
+/* The beta: a phone that lights up, then the invite */
+
+.beta {
+  position: relative;
+  background: radial-gradient(ellipse 90% 45% at 50% 100%, #14231e, transparent) var(--deep);
+}
+
+.beta .stage {
+  display: grid;
+  gap: 3rem clamp(3rem, 9vw, 9rem);
   align-items: center;
-  width: calc(100% - 2 * var(--edge));
-  max-width: 64rem;
-  margin: var(--gap) auto;
-  padding: clamp(2rem, 6vw, 4.5rem);
-  background: var(--card);
-  border-radius: 1.25rem;
+  justify-content: center;
+  justify-items: center;
+  padding: 6rem var(--edge);
 }
 
-.card p:not(.note),
+.landing {
+  position: absolute;
+  top: 0;
+}
+
+/* On a small screen the invite comes first, so a link to it lands on the form. */
+.phone {
+  order: 1;
+  height: min(40rem, 74svh);
+  aspect-ratio: 9 / 19;
+  padding: 0.6rem;
+  border: 1px solid #6d6850;
+  border-radius: 2.75rem;
+}
+
+.screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2.2rem;
+}
+
+.screen-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--night);
+  color: var(--gold);
+}
+
+.screen-lit {
+  background: var(--gold);
+  color: var(--night);
+}
+
+.screen-layer svg {
+  width: 48%;
+  fill: currentColor;
+}
+
+.emblem-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 26;
+  stroke-linejoin: round;
+}
+
+.screen-layer p {
+  font: 400 3rem/1.7 var(--arabic);
+}
+
+.camera {
+  position: absolute;
+  top: 1rem;
+  left: calc(50% - 0.4rem);
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--deep);
+}
+
+.beta-text {
+  order: 0;
+  max-width: 33rem;
+}
+
+.beta h2 {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.beta h2 strong {
+  display: block;
+  color: var(--gold);
+  font-size: 2.3em;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.beta-text > p {
+  margin-top: 1.5rem;
+  color: var(--quiet);
+}
+
+label {
+  display: block;
+  margin: 1.75rem 0 0.6rem;
+  font-weight: 600;
+}
+
+.field {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border: 1px solid #7d8379;
+  border-radius: 999px;
+  background: var(--night);
+}
+
+.field:focus-within {
+  border-color: var(--gold);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+}
+
+.field input::placeholder {
+  color: #969c91;
+  opacity: 1;
+}
+
+.field .button {
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  font: 600 1rem/1.4 var(--body);
+  cursor: pointer;
+}
+
+.beta-text > .note {
+  margin-top: 1rem;
+}
+
+/* Last section and footer */
+
+.pair,
+footer {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.pair {
+  display: grid;
+  gap: 2.5rem clamp(2.5rem, 8vw, 7rem);
+  padding: var(--gap) var(--edge) 0;
+}
+
 .pair p {
   max-width: 34rem;
   margin-top: 1rem;
@@ -328,17 +553,30 @@ footer {
   font-size: 1.5rem;
 }
 
+@media (max-width: 30rem) {
+  .field {
+    flex-direction: column;
+    border-radius: 1.75rem;
+  }
+
+  .field input {
+    min-height: 3rem;
+  }
+}
+
 @media (min-width: 52rem) {
-  .split {
-    grid-template-columns: 2fr 3fr;
+  /* The middle of the header is empty here, so the arch can rise into it. */
+  .threshold .stage {
+    padding-top: 2.25rem;
   }
 
-  .card {
-    grid-template-columns: 3fr auto;
+  .beta .stage {
+    grid-template-columns: auto minmax(0, 33rem);
+    min-height: 100svh;
   }
 
-  .card-action {
-    text-align: center;
+  .phone {
+    order: 0;
   }
 
   .pair {
@@ -346,22 +584,137 @@ footer {
   }
 }
 
-/* One moment on load: the gold line rises to its point, then the star appears. */
+/*
+ * Movement. motion.js adds the "motion" class only when the visitor has not asked
+ * for reduced motion, and moves --p from 0 to 1 as each scene is scrolled.
+ */
 
-@media (prefers-reduced-motion: no-preference) {
-  .arch-line {
-    animation: rise 1.4s 0.1s cubic-bezier(0.4, 0, 0.2, 1) backwards;
-  }
-
-  .star {
-    animation: appear 0.9s 1.3s ease-out backwards;
-  }
+.motion {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+.motion .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+.motion .flat .stage {
+  position: relative;
+  height: auto;
+}
+
+/* On load the gold line rises to its point, then the star appears. */
+.motion .doorway .arch-line {
+  animation: rise 1.4s 0.1s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.motion .star {
+  animation: appear 0.9s 1.3s ease-out backwards;
+}
+
+/* Scrolling walks the visitor through the doorway, into the saying behind it. */
+.motion .threshold:not(.flat) .doorway {
+  transform: scale(calc(1 + 5 * var(--p) * var(--p)));
+  transform-origin: 50% 65%;
+}
+
+.motion .threshold:not(.flat) .arch-body {
+  opacity: calc(1 - 2.5 * var(--p));
+}
+
+.motion .threshold:not(.flat) .stage {
+  border-bottom-color: transparent;
+}
+
+/*
+ * The saying lies over the end of the hero, so it rises inside the doorway while it opens.
+ * It lets the mouse through, so the grid and the button behind it keep working.
+ */
+.motion .threshold:not(.flat) + .saying {
+  position: relative;
+  margin-top: -100svh;
+  background: none;
+  pointer-events: none;
+}
+
+.motion .threshold:not(.flat) + .saying > div {
+  pointer-events: auto;
+}
+
+.motion .saying blockquote span {
+  opacity: clamp(0.15, calc(var(--p) * 6 - var(--i)), 1);
+}
+
+.w0 {
+  --i: 0;
+}
+
+.w1 {
+  --i: 1;
+}
+
+.w2 {
+  --i: 2;
+}
+
+.w3 {
+  --i: 3;
+}
+
+.w4 {
+  --i: 4;
+}
+
+/* The row of arches slides sideways while the page scrolls down. */
+.motion .arcade:not(.flat) .stage {
+  display: flex;
+  align-items: flex-end;
+  padding-top: 0;
+}
+
+.motion .arcade:not(.flat) :is(.track, ul) {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+.motion .arcade:not(.flat) .track {
+  align-items: center;
+  width: max-content;
+  gap: clamp(3rem, 9vw, 9rem);
+  transform: translateX(calc(var(--p) * (100vw - 100%)));
+}
+
+.motion .arcade:not(.flat) .arcade-intro {
+  width: min(30rem, 82vw);
+}
+
+.motion .arcade:not(.flat) .bay {
+  height: min(78svh, 44rem);
+  min-height: 0;
+}
+
+/* The phone lights up from its star, then the invite slides in beside it. */
+.motion .screen-lit {
+  clip-path: circle(calc(var(--p) * 200%) at 50% 42%);
+}
+
+.motion .beta:not(.flat) .beta-text {
+  --in: clamp(0, calc((var(--p) - 0.3) * 3), 1);
+  opacity: var(--in);
+  transform: translateX(calc((1 - var(--in)) * 5rem));
+}
+
+.motion .beta:not(.flat) .beta-text:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+/* A link to the beta lands at the end of the scene, where the invite is showing. */
+.motion .beta:not(.flat) .landing {
+  top: auto;
+  bottom: 100svh;
 }
 
 @keyframes rise {

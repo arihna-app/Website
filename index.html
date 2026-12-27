@@ -21,102 +21,180 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
     <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/motion.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to the content</a>
 
+    <svg class="shapes" width="0" height="0" aria-hidden="true">
+      <symbol id="arch" viewBox="0 0 800 440" overflow="visible">
+        <path
+          vector-effect="non-scaling-stroke"
+          d="M.5 440C.5 250 130 175 260 110 340 70 385 45 400 0c15 45 60 70 140 110 130 65 259.5 140 259.5 330"
+        />
+      </symbol>
+      <symbol id="emblem-arch" viewBox="0 0 800 1000" overflow="visible">
+        <path
+          d="M20 980V440C20 250 140 175 265 110 342 70 385 45 400 10c15 35 58 60 135 100 125 65 245 140 245 330v540z"
+        />
+      </symbol>
+      <symbol id="star" viewBox="0 0 40 40">
+        <path d="M10 10h20v20H10z" />
+        <path d="M10 10h20v20H10z" transform="rotate(45 20 20)" />
+      </symbol>
+    </svg>
     <header class="top">
-      <a class="brand" href="#main">
-        <img src="/mark.svg" alt="" width="36" height="36" />
-        <span>Arihna</span>
-      </a>
+      <a class="brand" href="#main"
+        ><img src="/mark.svg" alt="" width="36" height="36" /><span>Arihna</span></a
+      >
       <nav aria-label="Main">
-        <a href="#name">The name</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#beta">Beta</a>
+        <a href="#name">The name</a><a href="#privacy">Privacy</a><a href="#beta">Beta</a>
       </nav>
     </header>
-
     <main id="main">
       <section class="threshold">
-        <div class="arch">
-          <svg class="arch-top" viewBox="0 0 800 440" aria-hidden="true">
-            <path
-              class="arch-fill"
-              d="M0 441V440C0 250 130 175 260 110 340 70 385 45 400 0c15 45 60 70 140 110 130 65 260 140 260 330v1z"
-            />
-            <path
-              class="arch-line"
-              d="M.5 440C.5 250 130 175 260 110 340 70 385 45 400 0c15 45 60 70 140 110 130 65 259.5 140 259.5 330"
-            />
-          </svg>
-          <div class="arch-body">
-            <svg class="star" viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M10 10h20v20H10z" />
-              <path d="M10 10h20v20H10z" transform="rotate(45 20 20)" />
-            </svg>
-            <p class="name" lang="ar" dir="rtl">أَرِحْنَا</p>
-            <h1>Salah as rest, not a task.</h1>
-            <p class="lead">Arihna is a gentle, private and free salah app for Android.</p>
-            <a class="button" href="https://forms.gle/Pi5w1Kf6HLFuKyq36">Join the beta</a>
-            <p class="note">The beta starts in January, in sha Allah.</p>
+        <div class="stage">
+          <div class="grid" aria-hidden="true"></div>
+          <div class="grid grid-lit" aria-hidden="true"></div>
+          <div class="arch">
+            <div class="doorway">
+              <svg class="arch-top" viewBox="0 0 800 440" aria-hidden="true">
+                <use class="arch-fill" href="#arch" />
+                <use class="arch-line" href="#arch" />
+              </svg>
+            </div>
+            <div class="arch-body">
+              <svg class="star" aria-hidden="true"><use href="#star" /></svg>
+              <p class="name" lang="ar" dir="rtl">أَرِحْنَا</p>
+              <h1>Salah as rest, not a task.</h1>
+              <p class="lead">Arihna is a gentle, private and free salah app for Android.</p>
+              <a class="button" href="https://forms.gle/Pi5w1Kf6HLFuKyq36">Join the beta</a>
+              <p class="note">The beta starts in January, in sha Allah.</p>
+            </div>
           </div>
         </div>
       </section>
-
       <section id="name" class="saying">
-        <blockquote>
-          <p>“Give us rest through it.”</p>
-        </blockquote>
-        <p>
-          These are the words of the Prophet <span class="salawat" lang="ar">ﷺ</span> to Bilal,
-          about salah. Arihna (<span class="inline-ar" lang="ar" dir="rtl">أَرِحْنَا</span>) means “give
-          us rest”, and the app is built around that one idea.
-        </p>
-      </section>
-
-      <section id="privacy" class="split">
         <div>
-          <h2>Your salah stays with you</h2>
-          <p class="aside">
-            This website keeps the same promise. It sets no cookies and uses no analytics.
+          <blockquote>
+            <p>
+              <span class="w0">“Give</span> <span class="w1">us</span> <span class="w2">rest</span>
+              <span class="w3">through</span> <span class="w4">it.”</span>
+            </p>
+          </blockquote>
+          <p class="meaning">
+            These are the words of the Prophet <span class="salawat" lang="ar">ﷺ</span> to Bilal,
+            about salah. Arihna (<span class="inline-ar" lang="ar" dir="rtl">أَرِحْنَا</span>) means
+            “give us rest”, and the app is built around that one idea.
           </p>
         </div>
-        <dl class="promises">
-          <div>
-            <dt>No ads</dt>
-            <dd>There are none anywhere in the app.</dd>
-          </div>
-          <div>
-            <dt>No account</dt>
-            <dd>There is nothing to sign up for. Open the app and begin.</dd>
-          </div>
-          <div>
-            <dt>No tracking</dt>
-            <dd>The app does not watch what you do or report it to anyone.</dd>
-          </div>
-          <div>
-            <dt>Nothing leaves your phone</dt>
-            <dd>Whatever you keep in Arihna is stored on your phone and stays there.</dd>
-          </div>
-        </dl>
       </section>
-
-      <section id="beta" class="split card">
-        <div>
-          <h2>Try it before everyone else</h2>
-          <p>
-            You need an Android phone and the Gmail address you use on its Play Store, because
-            Google Play lets testers in by that address. We use it to send your invite, and for
-            nothing else.
-          </p>
-        </div>
-        <div class="card-action">
-          <a class="button" href="https://forms.gle/Pi5w1Kf6HLFuKyq36">Join the beta</a>
-          <p class="note">Opens a short Google form.</p>
+      <section id="privacy" class="arcade">
+        <div class="stage">
+          <div class="track">
+            <div class="arcade-intro">
+              <h2>Your salah stays with you</h2>
+              <p>This website keeps the same promise. It sets no cookies and uses no analytics.</p>
+            </div>
+            <ul>
+              <li class="arch bay">
+                <svg class="arch-top" viewBox="0 0 800 440" aria-hidden="true">
+                  <use class="arch-fill" href="#arch" />
+                  <use class="arch-line" href="#arch" />
+                </svg>
+                <div class="arch-body">
+                  <h3>No ads</h3>
+                  <p>There are none anywhere in the app.</p>
+                </div>
+              </li>
+              <li class="arch bay">
+                <svg class="arch-top" viewBox="0 0 800 440" aria-hidden="true">
+                  <use class="arch-fill" href="#arch" />
+                  <use class="arch-line" href="#arch" />
+                </svg>
+                <div class="arch-body">
+                  <h3>No account</h3>
+                  <p>There is nothing to sign up for. Open the app and begin.</p>
+                </div>
+              </li>
+              <li class="arch bay">
+                <svg class="arch-top" viewBox="0 0 800 440" aria-hidden="true">
+                  <use class="arch-fill" href="#arch" />
+                  <use class="arch-line" href="#arch" />
+                </svg>
+                <div class="arch-body">
+                  <h3>No tracking</h3>
+                  <p>The app does not watch what you do or report it to anyone.</p>
+                </div>
+              </li>
+              <li class="arch bay">
+                <svg class="arch-top" viewBox="0 0 800 440" aria-hidden="true">
+                  <use class="arch-fill" href="#arch" />
+                  <use class="arch-line" href="#arch" />
+                </svg>
+                <div class="arch-body">
+                  <h3>Nothing leaves your phone</h3>
+                  <p>Whatever you keep in Arihna is stored on your phone and stays there.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
-
+      <section class="beta">
+        <div class="stage">
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="screen-layer">
+                <svg viewBox="0 0 800 1000">
+                  <use class="emblem-line" href="#emblem-arch" />
+                  <use href="#star" x="250" y="380" width="300" height="300" />
+                </svg>
+                <p lang="ar" dir="rtl">أَرِحْنَا</p>
+              </div>
+              <div class="screen-layer screen-lit">
+                <svg viewBox="0 0 800 1000">
+                  <use class="emblem-line" href="#emblem-arch" />
+                  <use href="#star" x="250" y="380" width="300" height="300" />
+                </svg>
+                <p lang="ar" dir="rtl">أَرِحْنَا</p>
+              </div>
+              <span class="camera"></span>
+            </div>
+          </div>
+          <div class="beta-text">
+            <h2>Be first to try <strong>Arihna</strong></h2>
+            <p>
+              It is on Android only for now. Use the Gmail address from your phone’s Play Store,
+              because Google Play lets testers in by that address.
+            </p>
+            <form
+              action="https://docs.google.com/forms/d/e/1FAIpQLScfd9L1jxcyf4xskbO6kHWHpLBKbR6PBRTif5H7w2K3XAl49g/viewform"
+              method="get"
+            >
+              <input type="hidden" name="usp" value="pp_url" />
+              <label for="email">Your Gmail address</label>
+              <div class="field">
+                <input
+                  id="email"
+                  name="entry.1475625274"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@gmail.com"
+                  pattern="[A-Za-z0-9._%+\-]+@gmail\.com"
+                  title="Please enter a Gmail address, like name@gmail.com"
+                  required
+                /><button class="button" type="submit">Join the beta</button>
+              </div>
+            </form>
+            <p class="note">
+              This opens our short Google form with your address filled in. We use it to send your
+              invite, and for nothing else.
+            </p>
+          </div>
+        </div>
+        <span class="landing" id="beta"></span>
+      </section>
       <section class="pair">
         <div>
           <h2>Open source</h2>

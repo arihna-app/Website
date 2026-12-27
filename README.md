@@ -18,9 +18,11 @@ npm run lint
 
 ## Decisions
 
-- **No JavaScript, cookies or analytics.** The app promises no tracking, so its website keeps the same promise. A test checks that the page never contacts another site.
+- **No cookies and no analytics.** The app promises no tracking, so its website keeps the same promise. A test checks that the page never contacts another site while you read it.
+- **The email field has no server behind it.** It opens the Google beta form with the address already filled in, so we never store it here.
+- **One small script moves the page.** It only turns scrolling and the mouse into numbers, and the CSS does the rest. Without it, or with reduced motion turned on, the page is a normal still page.
 - **Fonts are served from our own site,** so no font company learns who visits.
-- **One HTML file and one CSS file.** A single page does not need a framework.
+- **No framework.** A single page does not need one.
 
 ## How AI was used
 
