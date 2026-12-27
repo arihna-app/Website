@@ -624,6 +624,10 @@ footer {
   opacity: calc(1 - 2.5 * var(--p));
 }
 
+.motion .passed .arch-body {
+  visibility: hidden;
+}
+
 .motion .threshold:not(.flat) .stage {
   border-bottom-color: transparent;
 }

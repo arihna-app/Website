@@ -129,3 +129,35 @@ test("with reduced motion everything is shown and nothing is pinned", async ({ p
       .evaluate((el) => getComputedStyle(el).position),
   ).toBe("relative");
 });
+
+test("the faded button in the doorway cannot be pressed, and comes back", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const button = page.locator(".threshold .button");
+  await page.evaluate(() => scrollTo({ top: innerHeight * 0.6, behavior: "instant" }));
+  await expect(button).toBeHidden();
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect(button).toBeVisible();
+});
+
+test("the phone is still dark when it first comes into view", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const progress = await page.locator(".phone").evaluate(async (phone) => {
+    const top = phone.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top - innerHeight, behavior: "instant" });
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    return Number(phone.closest(".beta").style.getPropertyValue("--p"));
+  });
+  expect(progress).toBe(0);
+});
+
+test("a resize that changes nothing does not move the page", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const moved = await page.evaluate(async () => {
+    scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
+    const before = scrollY;
+    dispatchEvent(new Event("resize"));
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    return scrollY - before;
+  });
+  expect(moved).toBe(0);
+});

@@ -16,12 +16,21 @@ const scenes = [
     el: document.querySelector(".arcade"),
     hold: () => track.scrollWidth - track.parentElement.clientWidth,
   },
-  { el: document.querySelector(".beta"), hold: (height) => (wide.matches ? height * 1.1 : 0) },
+  {
+    el: document.querySelector(".beta"),
+    hold: (height) => (wide.matches ? height * 1.1 : 0),
+    // Unpinned, the phone sits below the form, so follow the phone and not the whole section.
+    follow: document.querySelector(".phone"),
+  },
 ];
+
+let measuredAt = "";
 
 const clamp = (n) => Math.min(1, Math.max(0, n));
 
+// Measuring makes the page shorter for a moment, so put the visitor back where they were.
 function measure() {
+  const { scrollY } = window;
   root.classList.toggle("motion", !reduced.matches);
   for (const scene of scenes) {
     const { el } = scene;
@@ -42,15 +51,25 @@ function measure() {
       el.classList.add("flat");
     }
   }
+  scrollTo({ top: scrollY, behavior: "instant" });
+  measuredAt = screenSize();
   draw();
+}
+
+// On phones the address bar hides and shows while scrolling. That is a resize too, but it
+// changes neither of these, so there is nothing to measure again.
+function screenSize() {
+  return `${innerWidth} ${hero.firstElementChild.clientHeight}`;
 }
 
 function draw() {
   if (reduced.matches) return;
-  for (const { el, pinned } of scenes) {
-    const { top } = el.getBoundingClientRect();
+  for (const { el, pinned, follow } of scenes) {
+    const { top } = (pinned ? el : (follow ?? el)).getBoundingClientRect();
     const p = pinned ? -top / pinned : (innerHeight * 0.6 - top) / (innerHeight * 0.5);
     el.style.setProperty("--p", clamp(p).toFixed(4));
+    // By now the words in the doorway have faded, so their button must not be pressable.
+    if (el === hero) el.classList.toggle("passed", pinned > 0 && p >= 0.4);
   }
 }
 
@@ -73,7 +92,10 @@ hero.addEventListener("pointermove", (event) => {
 hero.addEventListener("pointerleave", () => hero.classList.remove("lit"));
 
 addEventListener("scroll", onScroll, { passive: true });
-addEventListener("resize", measure);
+addEventListener("resize", () => (screenSize() === measuredAt ? draw() : measure()));
 reduced.addEventListener("change", measure);
-document.fonts.ready.then(measure);
 measure();
+// The page only now has its full height, so a link such as /#beta has to be followed again.
+if (location.hash)
+  document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+document.fonts.ready.then(measure);
