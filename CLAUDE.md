@@ -12,7 +12,7 @@ Words in square brackets are blanks. Step 1 of `Roadmap.md` fills them in with t
 
 ## What this project is
 
-Arihna is a product that does this: a one page website that introduces Arihna, a gentle, private and free salah app, and invites people to join its beta. It is made for Muslims who want to pray with calm, on an Android phone for now.
+Arihna is a product that does this: a one page website that introduces Arihna, a gentle, private and free salah tracking app, and invites people to join its beta. It is made for Muslims who want to pray with calm, on an Android phone for now.
 
 What matters most, in this order:
 1. Calm: minimal and premium, with lots of space and nothing loud

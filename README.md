@@ -1,6 +1,6 @@
 # Arihna website
 
-The website of Arihna (أَرِحْنَا, "give us rest"), a gentle, private and free salah app for Android.
+The website of Arihna (أَرِحْنَا, "give us rest"), a gentle, private and free salah tracking app.
 
 Live at https://arihna.vercel.app
 
