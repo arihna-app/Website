@@ -9,7 +9,7 @@ The developer reviews every change on localhost first. Push, merge and deploy on
 1. **App screenshots:** the app's repo is not visible to this GitHub account. Once the files arrive, put one on the phone in the beta section and show the rest in their own section.
 2. **Official logo:** `public/mark.svg`, and the `emblem-arch` and `star` shapes in `index.html`, are stand ins drawn from the brief. Replace them, then remake `public/share.png`.
 3. **Link to the app's repo:** add it to the footer once the repo is public.
-4. **Automatic deployment:** Vercel can't connect to `arihna-app/Website` until an owner of the `arihna-app` organization installs the Vercel app on GitHub. After that, run `vercel git connect https://github.com/arihna-app/Website.git`. Until then, deploy with `vercel deploy --prod`. The Vercel project is still connected to the old repo `Ahmar004/arihna`, so a push there would replace the live site.
+4. **Automatic deployment:** Vercel can't connect to `arihna-app/Website` until an owner of the `arihna-app` organization installs the Vercel app on GitHub. After that, run `vercel git connect https://github.com/arihna-app/Website.git`. Until then, deploy with `vercel deploy --prod`. The Vercel project is connected to no repo now. The old link to `Ahmar004/arihna` is gone, so a push there no longer changes the live site.
 
 ## Status by step
 
