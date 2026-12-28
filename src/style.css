@@ -270,6 +270,19 @@ a:hover {
   font: 400 clamp(4.25rem, 15cqw, 7.25rem) / 1.6 var(--arabic);
 }
 
+/* The word is an svg only so that its outline can be drawn. It takes the same space as text. */
+.name svg {
+  display: block;
+  width: 1.8em;
+  height: 1.6em;
+  overflow: visible;
+}
+
+.name text {
+  fill: currentColor;
+  text-anchor: middle;
+}
+
 h1 {
   font-size: clamp(2.4rem, 8.6cqw, 4.25rem);
 }
@@ -1024,6 +1037,31 @@ footer {
 /* The line that crosses a picture out waits until the picture is there. */
 .motion .last {
   stroke-dashoffset: calc(1 - clamp(0, calc((var(--p) - 0.75) * 4), 1));
+}
+
+/*
+ * The Arabic name writes itself like the one in the footer, then fills with gold. Its longest
+ * outline is a little under 2em. Until it fills, it has the color of the doorway, which hides
+ * the places where two letters cross.
+ */
+.motion .name text {
+  fill: var(--card);
+  stroke: var(--gold);
+  stroke-width: max(2px, 0.022em);
+  stroke-linejoin: round;
+  stroke-dasharray: 2em;
+  stroke-dashoffset: 2em;
+  paint-order: stroke;
+}
+
+.motion .threshold:not(.passed) .name.seen text {
+  fill: var(--gold);
+  stroke-width: 0;
+  stroke-dashoffset: 0;
+  transition:
+    stroke-dashoffset 2.6s cubic-bezier(0.3, 0, 0.3, 1),
+    fill 1s 1.9s,
+    stroke-width 1s 1.9s;
 }
 
 /* The name in the footer writes itself each time it comes into view, and resets at once when it is gone. */

@@ -147,15 +147,27 @@ hero.addEventListener("focusin", () => {
   scrollTo({ top: 0, behavior: "instant" });
 });
 
-// The big name writes itself every time the visitor arrives at it. It is wiped only once it
-// is fully out of view, so nobody sees it disappear.
-new IntersectionObserver(
-  ([entry]) => {
-    if (entry.intersectionRatio >= 0.4) entry.target.classList.add("seen");
-    else if (!entry.isIntersecting) entry.target.classList.remove("seen");
+// Both names write themselves every time the visitor arrives at them. They are wiped only
+// once they are fully out of view, so nobody sees them disappear.
+const names = new IntersectionObserver(
+  (entries) => {
+    for (const { target, intersectionRatio, isIntersecting } of entries) {
+      if (intersectionRatio >= 0.4) target.classList.add("seen");
+      else if (!isIntersecting) target.classList.remove("seen");
+    }
   },
   { threshold: [0, 0.4] },
-).observe(document.querySelector(".wordmark"));
+);
+names.observe(document.querySelector(".wordmark"));
+
+// The first name is on screen at once, so give its font a moment to arrive before it is drawn.
+const name = hero.querySelector(".name");
+Promise.race([
+  document.fonts.load(`1em ${getComputedStyle(name).fontFamily}`, name.textContent),
+  new Promise((done) => setTimeout(done, 1500)),
+])
+  .catch(() => {})
+  .then(() => names.observe(name));
 
 addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", () => (screenSize() === measuredAt ? draw() : measure()));

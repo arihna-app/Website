@@ -4,11 +4,11 @@ This project is one page, so this file also covers the tech stack, the design an
 
 ## Words
 
-| Word | Meaning |
-|---|---|
-| Arihna | The salah tracking app. This repo holds only its website |
-| Salah | The prayer. Never call it a "task" or a "habit" |
-| Beta | The early test version of the app. Android only, and it starts in January 2027 |
+| Word   | Meaning                                                                        |
+| ------ | ------------------------------------------------------------------------------ |
+| Arihna | The salah tracking app. This repo holds only its website                       |
+| Salah  | The prayer. Never call it a "task" or a "habit"                                |
+| Beta   | The early test version of the app. Android only, and it starts in January 2027 |
 
 The facts about the beta come from the beta form itself.
 
@@ -26,6 +26,7 @@ Missing until we have the files: the app screenshots. The phone in the beta sect
 ## Design
 
 - The arch is the one shape that repeats: the doorway, the phone and the logo mark.
+- The Arabic name at the top and the big name in the footer draw their own outlines, each time they come into view. The Arabic one then fills with gold.
 - The dark look uses close shades of the brand green, with no glow around gold text.
 - All colors and fonts are set once, at the top of `src/style.css`.
 - With reduced motion, everything is shown at once and nothing moves.

@@ -403,3 +403,40 @@ test("the big name never covers the footer links", async ({ page }) => {
     expect(covered).toEqual([]);
   }
 });
+
+test("the Arabic name draws itself, fills with gold, and does it again on the way back", async ({
+  page,
+}) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const word = page.locator(".name text");
+  const scrollTo = (top) =>
+    page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), top);
+  for (let visit = 0; visit < 2; visit++) {
+    await expect(word).toHaveCSS("stroke-dashoffset", "0px", { timeout: 6000 });
+    await expect(word).toHaveCSS("fill", "rgb(216, 188, 130)");
+    await scrollTo(1e6);
+    await expect(word).not.toHaveCSS("stroke-dashoffset", "0px");
+    await expect(word).toHaveCSS("fill", "rgb(22, 37, 31)");
+    await scrollTo(0);
+  }
+});
+
+test("the Arabic name is simply there with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const word = page.locator(".name text");
+  await expect(word).toHaveCSS("fill", "rgb(216, 188, 130)");
+  await expect(word).toHaveCSS("stroke", "none");
+});
+
+test("the Arabic name never flashes before it draws itself", async ({ page }) => {
+  let sawPaint = 0;
+  await page.route("**/*.js", async (route) => {
+    await new Promise((done) => setTimeout(done, 700));
+    sawPaint = await page.evaluate(() => performance.getEntriesByType("paint").length);
+    await route.continue();
+  });
+  await page.goto("/");
+  await expect(page.locator(".name.seen")).toBeVisible();
+  expect(sawPaint).toBe(0);
+});

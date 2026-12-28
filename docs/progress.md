@@ -36,3 +36,5 @@ The developer reviews every change on localhost first. Push, merge and deploy on
 - After reviewing on localhost, the developer asked for these changes: the winding road in the privacy section (from their own site, Jev's Playground), the prayer room picture that slides in beside the saying, the header that stays on top and blurs what passes under it, and the white footer with the big outlined name.
 - The reference pictures in `docs/` are not in the repo, because they show other companies' work. They are only on the developer's computer.
 - If the local dev server shows an old style after several quick edits, save the file once more. The built site is not affected.
+- The Arabic name at the top now draws itself like the footer name, then fills with gold. The build adds `blocking="render"` to the script (see `vite.config.js`), so the solid word doesn't flash first. Firefox may ignore that setting, so on a slow connection a short flash is possible there.
+- The developer wants everything on `main`, with no other branches. The merged branches were removed.
