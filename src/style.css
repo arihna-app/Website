@@ -1,0 +1,1069 @@
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource-variable/manrope/wght.css";
+@import "@fontsource/marcellus/latin.css";
+@import "@fontsource/amiri/arabic-400.css";
+
+:root {
+  --night: #0f1c18;
+  --deep: #0a1311;
+  --card: #16251f;
+  --gold: #d8bc82;
+  --text: #eee7d8;
+  --quiet: #b7b9ac;
+  --line: #2c3b34;
+
+  --heading: "Cormorant Garamond", Georgia, serif;
+  --body: "Manrope Variable", system-ui, sans-serif;
+  --caps: "Marcellus", Georgia, serif;
+  --arabic: "Amiri", "Traditional Arabic", serif;
+
+  --header: 6.25rem;
+  /* What the header and the pinned title are made of. The page shows through it, blurred. */
+  --glass: rgb(10 19 17 / 0.52);
+  --blur: 6px;
+  --edge: clamp(1rem, 5vw, 4rem);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--night);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  color: var(--text);
+  font: 400 1.0625rem/1.75 var(--body);
+}
+
+h1,
+h2,
+blockquote {
+  font-family: var(--heading);
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.1rem, 4.5vw, 3rem);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--gold);
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--edge);
+  top: -5rem;
+  z-index: 4;
+  padding: 0.5rem 1rem;
+  background: var(--card);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Header */
+
+.top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  height: var(--header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem var(--edge);
+}
+
+/* At the very top nothing is under the header yet, so it is clear. */
+.top::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--glass);
+  backdrop-filter: blur(var(--blur));
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.top.covering::before {
+  opacity: 1;
+}
+
+/* Brighter words with a soft dark edge stay readable over the gold phone and the white footer. */
+.top.covering :is(.brand, nav a) {
+  text-shadow: 0 0 0.6rem rgb(10 19 17 / 0.7);
+}
+
+.top.covering nav a:not(:hover) {
+  color: var(--text);
+}
+
+.brand,
+.top nav a {
+  font-family: var(--caps);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.mark {
+  height: 1.8rem;
+  overflow: visible;
+  color: var(--gold);
+  fill: currentColor;
+}
+
+.mark .emblem-line {
+  stroke-width: 44;
+}
+
+.top nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.top nav a {
+  padding: 0.6rem 0;
+  font-size: 1.2rem;
+  color: var(--quiet);
+}
+
+.top nav a:hover {
+  color: var(--gold);
+}
+
+/* The arch */
+
+.shapes {
+  position: absolute;
+  width: 0;
+  height: 100svh;
+}
+
+.arch {
+  position: relative;
+  container-type: inline-size;
+}
+
+.arch-top {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  overflow: visible;
+}
+
+.arch-fill {
+  fill: var(--card);
+}
+
+.arch-line {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1px;
+}
+
+/* The legs start where the curve ends: 440 / 800 of the arch's width. */
+.doorway::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  top: calc(55cqw - 1px);
+  background: var(--card);
+  border: solid var(--gold);
+  border-width: 0 1px;
+}
+
+.arch-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Hero: a doorway standing on the ground line of the page */
+
+.threshold {
+  --x: 50%;
+  --y: 40%;
+}
+
+.threshold .stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 5.5rem var(--edge) 0;
+  overflow: clip;
+  border-bottom: 1px solid var(--line);
+}
+
+.threshold .arch {
+  width: min(48rem, 100%, 92svh);
+}
+
+.threshold .arch-body {
+  padding: max(19cqw, 5rem) 1.25rem 2.5rem;
+}
+
+.doorway {
+  position: absolute;
+  inset: 0;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background: url("./grid.svg") center top;
+  opacity: 0.07;
+}
+
+.grid-lit {
+  opacity: 0;
+  transition: opacity 0.5s;
+  mask-image: radial-gradient(circle 17rem at var(--x) var(--y), #000, transparent);
+}
+
+.lit .grid-lit {
+  opacity: 0.55;
+}
+
+.name {
+  margin: 0 0 0.75rem;
+  color: var(--gold);
+  font: 400 clamp(4.25rem, 15cqw, 7.25rem) / 1.6 var(--arabic);
+}
+
+h1 {
+  font-size: clamp(2.4rem, 8.6cqw, 4.25rem);
+}
+
+.lead {
+  margin: 1.1rem 0 1.9rem;
+  color: var(--quiet);
+  font-size: 1.125rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.95rem 2.25rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--night);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.button:hover {
+  background: var(--text);
+  color: var(--night);
+}
+
+.note {
+  margin-top: 1rem;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+/* The saying: a small text on the left, and a large picture on the right */
+
+.saying {
+  position: relative;
+}
+
+.saying .stage {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(13rem, 1fr);
+  gap: 1.75rem;
+  min-height: 100svh;
+  padding: calc(var(--header) + 0.5rem) var(--edge) 1.75rem;
+  background: var(--card);
+}
+
+.saying-text {
+  max-width: 26rem;
+}
+
+.saying blockquote {
+  margin-bottom: 1rem;
+  font-size: clamp(2.1rem, 4.2vw, 3.75rem);
+}
+
+.saying-text > p {
+  color: var(--quiet);
+  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem);
+}
+
+/* Without a height of its own, the picture takes the room that is left and no more. */
+.saying-picture {
+  width: 100%;
+  height: 0;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: 59% 50%;
+  border-radius: 1.75rem;
+}
+
+.salawat,
+.inline-ar {
+  font-family: var(--arabic);
+  font-size: 1.3em;
+  line-height: 1;
+}
+
+/*
+ * Privacy: stops on a winding dotted road. On phones the road is a straight line down
+ * the left. On wide screens it swings between the stops, which sit on alternating sides.
+ */
+
+.privacy {
+  --bar: 3.5rem;
+  --pinned-scale: 0.8;
+  --title-height: clamp(13rem, 34svh, 19rem);
+  position: relative;
+  padding-bottom: 5rem;
+  /* The strip behind the pinned title is a little wider than the page when a scrollbar shows. */
+  overflow-x: clip;
+  background: var(--deep);
+}
+
+.pinned-title,
+.privacy-intro,
+.road {
+  width: min(72rem, 100% - 2 * var(--edge));
+  margin-inline: auto;
+}
+
+.pinned-title {
+  display: flex;
+  align-items: flex-end;
+  height: var(--title-height);
+  padding-bottom: 1.1rem;
+}
+
+.pinned-title h2 {
+  /* Small enough to stay on one line on every phone. */
+  font-size: clamp(1.45rem, 7.3vw, 4rem);
+  line-height: 1;
+  transform-origin: 0 100%;
+}
+
+.privacy-intro {
+  margin-bottom: 4rem;
+  color: var(--quiet);
+}
+
+.road {
+  position: relative;
+}
+
+.road-line {
+  display: none;
+}
+
+.road-trail {
+  position: absolute;
+  inset: 0 auto 0 0.85rem;
+  border-left: 4px dotted var(--gold);
+  opacity: 0.75;
+}
+
+.walker {
+  display: none;
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -0.75rem;
+  fill: var(--text);
+}
+
+.road ol {
+  display: grid;
+  gap: 5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.stop {
+  position: relative;
+  padding-left: 3rem;
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2rem;
+  height: 2rem;
+  overflow: visible;
+  fill: var(--gold);
+  /* A disc in the page color keeps the dots from touching the star. */
+  border-radius: 50%;
+  background: var(--deep);
+}
+
+.art {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--card);
+}
+
+.ink {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.bold {
+  stroke-width: 3.5;
+}
+
+.faint {
+  stroke: #6f7d70;
+}
+
+/* Clears a little space around a crossing line. */
+.gap {
+  stroke: var(--card);
+  stroke-width: 12;
+}
+
+.stop-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+.number {
+  color: var(--gold);
+  font: 500 clamp(3.25rem, 6vw, 4.5rem) / 1 var(--heading);
+  font-variant-numeric: lining-nums;
+}
+
+h3 {
+  font: 500 clamp(1.8rem, 3.2vw, 2.5rem) / 1.1 var(--heading);
+}
+
+.stop p {
+  max-width: 28rem;
+  margin-top: 0.75rem;
+  color: var(--quiet);
+}
+
+/* The beta: a phone that lights up, then the invite */
+
+.beta {
+  position: relative;
+  background: radial-gradient(ellipse 90% 45% at 50% 100%, #14231e, transparent) var(--deep);
+}
+
+.beta .stage {
+  display: grid;
+  gap: 3rem clamp(3rem, 9vw, 9rem);
+  align-items: center;
+  justify-content: center;
+  justify-items: center;
+  padding: calc(var(--header) + 1.5rem) var(--edge) 4rem;
+}
+
+.landing {
+  position: absolute;
+  top: 0;
+}
+
+/* On a small screen the invite comes first, so a link to it lands on the form. */
+.phone {
+  order: 1;
+  height: min(40rem, 100svh - var(--header) - 6rem);
+  aspect-ratio: 9 / 19;
+  padding: 0.6rem;
+  border: 1px solid #6d6850;
+  border-radius: 2.75rem;
+}
+
+.screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2.2rem;
+}
+
+.screen-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--night);
+  color: var(--gold);
+}
+
+.screen-lit {
+  background: var(--gold);
+  color: var(--night);
+}
+
+.screen-layer svg {
+  width: 48%;
+  fill: currentColor;
+}
+
+.emblem-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 26;
+  stroke-linejoin: round;
+}
+
+.screen-layer p {
+  font: 400 3rem/1.7 var(--arabic);
+}
+
+.camera {
+  position: absolute;
+  top: 1rem;
+  left: calc(50% - 0.4rem);
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--deep);
+}
+
+.beta-text {
+  order: 0;
+  max-width: 33rem;
+}
+
+.beta h2 {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.beta h2 strong {
+  display: block;
+  color: var(--gold);
+  font-size: 2.3em;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.beta-text > p {
+  margin-top: 1.5rem;
+  color: var(--quiet);
+}
+
+label {
+  display: block;
+  margin: 1.75rem 0 0.6rem;
+  font-weight: 600;
+}
+
+.field {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border: 1px solid #7d8379;
+  border-radius: 999px;
+  background: var(--night);
+}
+
+.field:focus-within {
+  border-color: var(--gold);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+}
+
+.field input::placeholder {
+  color: #969c91;
+  opacity: 1;
+}
+
+.field .button {
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  font: 600 1rem/1.4 var(--body);
+  cursor: pointer;
+}
+
+.beta-text > .note {
+  margin-top: 1rem;
+}
+
+/* Footer: a thin white sheet that slides over the end of the page */
+
+footer {
+  position: relative;
+  margin-top: -1.75rem;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: #fff;
+  color: var(--night);
+}
+
+.foot {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem var(--edge);
+  font-size: 1.0625rem;
+}
+
+.foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.on-phone {
+  display: none;
+}
+
+/* The name as thin gold outlines: big, but quiet. */
+.wordmark {
+  display: block;
+  width: min(100%, 60rem);
+  margin: 2.5rem auto 0.5rem;
+  overflow: visible;
+  /* Its invisible text box reaches up over the links, so let the mouse pass through it. */
+  pointer-events: none;
+  user-select: none;
+}
+
+.wordmark text {
+  /* The white fill is painted over the line, which hides the crossings inside each letter. */
+  fill: #fff;
+  stroke: #c9ab6c;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font: 500 300px var(--heading);
+}
+
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.4rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.foot a:hover {
+  color: #1f6f69;
+}
+
+.foot a:focus-visible {
+  outline-color: var(--night);
+}
+
+.foot a svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: currentColor;
+}
+
+@media (max-width: 30rem) {
+  /* A shorter name and smaller text keep both footer links on one line. */
+  .on-wide {
+    display: none;
+  }
+
+  .on-phone {
+    display: inline;
+  }
+
+  .foot {
+    padding-block: 1.75rem;
+    font-size: clamp(0.8rem, 4vw, 0.9375rem);
+  }
+
+  .foot ul {
+    flex-wrap: nowrap;
+    gap: 1.25rem;
+  }
+
+  .foot a {
+    gap: 0.45rem;
+    white-space: nowrap;
+  }
+
+  .foot a svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .wordmark {
+    margin-top: 1.5rem;
+  }
+
+  .wordmark text {
+    stroke-width: 6px;
+  }
+
+  .brand {
+    gap: 0.4rem;
+    font-size: 1.3rem;
+  }
+
+  .top nav {
+    gap: 0.85rem;
+  }
+
+  .top nav a {
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+
+  .field {
+    flex-direction: column;
+    border-radius: 1.75rem;
+  }
+
+  .field input {
+    min-height: 3rem;
+  }
+}
+
+@media (min-width: 52rem) {
+  /* The middle of the header is empty here, so the arch can rise into it. */
+  .threshold .stage {
+    padding-top: 2.25rem;
+  }
+
+  .saying .stage {
+    grid-template: minmax(min-content, 1fr) / 20rem minmax(0, 1fr);
+    /* The picture is as far from the screen's edge as it is from the text. */
+    --space: clamp(2rem, 4vw, 4.5rem);
+    gap: var(--space);
+    align-items: center;
+    padding-right: var(--space);
+    padding-bottom: 2.5rem;
+  }
+
+  .saying-picture {
+    object-position: 61% 50%;
+  }
+
+  .privacy {
+    --pinned-scale: 0.5;
+  }
+
+  .road-trail {
+    display: none;
+  }
+
+  .road-line {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .road-line path {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 0 17;
+    opacity: 0.75;
+  }
+
+  .road ol {
+    grid-auto-rows: 1fr;
+    gap: 0;
+  }
+
+  .stop {
+    padding: clamp(2.5rem, 5vw, 5rem) 0;
+  }
+
+  .stop-card {
+    width: 44%;
+  }
+
+  .stop:nth-child(even) .stop-card {
+    margin-left: auto;
+  }
+
+  .marker {
+    top: calc(50% - 1.25rem);
+    left: calc(62% - 1.25rem);
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .stop:nth-child(even) .marker {
+    left: calc(38% - 1.25rem);
+  }
+
+  .beta .stage {
+    grid-template-columns: auto minmax(0, 33rem);
+    min-height: 100svh;
+  }
+
+  .phone {
+    order: 0;
+  }
+}
+
+/*
+ * Movement. motion.js adds the "motion" class only when the visitor has not asked
+ * for reduced motion, and moves --p from 0 to 1 as each scene is scrolled.
+ */
+
+.motion {
+  scroll-behavior: smooth;
+}
+
+.motion .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+.motion .flat .stage {
+  position: relative;
+  height: auto;
+}
+
+/* On load the gold line rises to its point. */
+.motion .doorway .arch-line {
+  animation: rise 1.4s 0.1s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+/* Scrolling walks the visitor through the doorway, into the saying behind it. */
+.motion .threshold:not(.flat) .doorway {
+  transform: scale(calc(1 + 5 * var(--p) * var(--p)));
+  transform-origin: 50% 65%;
+}
+
+.motion .threshold:not(.flat) .arch-body {
+  opacity: calc(1 - 2.5 * var(--p));
+}
+
+.motion .passed .button {
+  pointer-events: none;
+}
+
+.motion .threshold:not(.flat) .stage {
+  border-bottom-color: transparent;
+}
+
+/*
+ * The saying lies over the second half of the hero, so its text and picture slide in while
+ * the doorway is still opening. --in goes from 0 to 1 in the first half of the scene. In the
+ * second half everything stays still, and then the page scrolls on as usual.
+ */
+.motion .saying {
+  --in: clamp(0, calc(var(--p) / 0.48), 1);
+  --away: calc((1 - var(--in)) * (1 - var(--in)));
+}
+
+.motion .saying.flat {
+  --in: var(--p);
+}
+
+.motion .threshold:not(.flat) + .saying:not(.flat) {
+  margin-top: -145svh;
+  pointer-events: none;
+}
+
+.motion .threshold:not(.flat) + .saying:not(.flat) .stage {
+  background: none;
+}
+
+/* Takes over from the doorway once that fills the screen. */
+.motion .threshold:not(.flat) + .saying:not(.flat) .stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--card);
+  opacity: clamp(0, calc((var(--p) - 0.14) * 5), 1);
+}
+
+.motion .saying .stage > * {
+  position: relative;
+  pointer-events: auto;
+}
+
+.motion .saying-text {
+  opacity: var(--in);
+  transform: translateX(calc(var(--away) * -60vw));
+}
+
+.motion .saying-picture {
+  transform: translate(calc(var(--away) * 105vw), calc(var(--away) * 30svh));
+}
+
+/* A link to the saying lands where everything has arrived. */
+.motion .saying:not(.flat) .landing {
+  top: 75svh;
+}
+
+/* Turned off while motion.js measures, so nothing moved counts towards the height. */
+.measuring .stage * {
+  transform: none !important;
+}
+
+/* The privacy title shrinks as it reaches the header, then stays under it while the stops pass. */
+.motion .pinned-title {
+  position: sticky;
+  top: calc(var(--header) + var(--bar) - var(--title-height));
+  z-index: 2;
+}
+
+.motion .pinned-title::before {
+  content: "";
+  position: absolute;
+  inset: auto calc(50% - 50vw) 0;
+  height: var(--bar);
+  background: var(--glass);
+  backdrop-filter: blur(var(--blur));
+  opacity: var(--shrink, 0);
+}
+
+.motion .pinned-title h2 {
+  position: relative;
+  transform: scale(calc(1 - (1 - var(--pinned-scale)) * var(--shrink, 0)));
+}
+
+/* The road draws itself behind a small light that walks along it. */
+.motion :is(.road-line, .road-trail) {
+  clip-path: inset(0 -1rem calc(100% - var(--p) * 100%));
+}
+
+.motion .walker {
+  display: block;
+  top: calc(var(--p) * 100%);
+  left: var(--walker-x, 0.95rem);
+  rotate: calc(var(--p) * 540deg);
+  opacity: clamp(0, calc(min(var(--p), 1 - var(--p)) * 40), 1);
+}
+
+/* A stop's star opens when the light reaches it. */
+.motion .marker {
+  scale: 0;
+  rotate: -135deg;
+  transition:
+    scale 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+    rotate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.motion .reached .marker {
+  scale: 1;
+  rotate: 0deg;
+}
+
+.motion .stop-card {
+  opacity: clamp(0, calc(var(--p) * 2.2), 1);
+  transform: translateY(calc((1 - var(--p)) * 5rem));
+}
+
+/* The pictures draw themselves, a little after their card starts to rise. */
+.motion .ink {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - clamp(0, calc((var(--p) - 0.25) * 1.34), 1));
+}
+
+/* The line that crosses a picture out waits until the picture is there. */
+.motion .last {
+  stroke-dashoffset: calc(1 - clamp(0, calc((var(--p) - 0.75) * 4), 1));
+}
+
+/* The name in the footer writes itself each time it comes into view, and resets at once when it is gone. */
+.motion .wordmark text {
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+}
+
+.motion .wordmark.seen text {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 3.5s cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+/* The phone lights up from its star, then the invite slides in beside it. */
+.motion .screen-lit {
+  clip-path: circle(calc(var(--p) * 200%) at 50% 42%);
+}
+
+.motion .beta:not(.flat) .beta-text {
+  --in: clamp(0, calc((var(--p) - 0.3) * 3), 1);
+  opacity: var(--in);
+  transform: translateX(calc((1 - var(--in)) * 5rem));
+}
+
+.motion .beta:not(.flat) .beta-text:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+/* A link to the beta lands at the end of the scene, where the invite is showing. */
+.motion .beta:not(.flat) .landing {
+  top: auto;
+  bottom: 100svh;
+}
+
+@keyframes rise {
+  from {
+    clip-path: inset(100% -1px 0);
+  }
+  to {
+    clip-path: inset(-1px -1px 0);
+  }
+}

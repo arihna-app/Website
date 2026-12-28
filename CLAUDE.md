@@ -12,7 +12,7 @@ Words in square brackets are blanks. Step 1 of `Roadmap.md` fills them in with t
 
 ## What this project is
 
-Arihna is a product that does this: a one page website that introduces Arihna, a gentle, private and free salah app, and invites people to join its beta. It is made for Muslims who want to pray with calm, on an Android phone for now.
+Arihna is a product that does this: a one page website that introduces Arihna, a gentle, private and free salah tracking app, and invites people to join its beta. It is made for Muslims who want to pray with calm, on an Android phone for now.
 
 What matters most, in this order:
 1. Calm: minimal and premium, with lots of space and nothing loud
@@ -50,7 +50,7 @@ It is OFF unless the developer turns it on. Ask before starting any work, and as
 
 Filled in at Step 9 from `docs/tech-stack.md`, which has the reasons.
 
-- Frontend: one static HTML page with CSS and no JavaScript, built with Vite. Fonts are served from our own site through Fontsource
+- Frontend: one static HTML page with CSS and one small script for movement, built with Vite. Fonts are served from our own site through Fontsource
 - Backend: none
 - Database: none
 - Hosting: Vercel
@@ -161,7 +161,7 @@ These rules cover everything: docs, UI text, code, comments and commit messages.
 
 Skip this section if the project has no frontend.
 
-- **Quality bar:** https://www.karma.business/, for its quality and finish only. The look comes from the Arihna app. Open it with Claude in Chrome and study it before designing.
+- **Quality bar:** https://us.norton.com/products/genie and https://www.karma.business/. The colors and fonts come from the Arihna app. Open it with Claude in Chrome and study it before designing.
 - **Layout order:** every project decides whether its frontend is made desktop first or mobile first. Ask the developer with an open question (Step 10). If they are not sure, make one layout that adjusts to any screen size, design it for phones first, then make it equally good on desktop.
 - **Reuse the design.** Build screens from the colors, fonts, spacing and components in `docs/design.md` before creating anything new.
 - **Every button, link and control must really work.** No links to empty pages, and no text that promises something the product doesn't do.

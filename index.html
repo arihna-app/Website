@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arihna: a gentle, private, free salah tracking app</title>
+    <meta
+      name="description"
+      content="Arihna is a gentle, private and free salah tracking app. No ads, no account, no tracking. Join the beta."
+    />
+    <meta name="theme-color" content="#0F1C18" />
+    <link rel="canonical" href="https://arihna.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://arihna.vercel.app/" />
+    <meta property="og:title" content="Arihna: salah as rest, not a task" />
+    <meta property="og:description" content="A gentle, private and free salah tracking app." />
+    <meta property="og:image" content="https://arihna.vercel.app/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The word Arihna in Arabic inside a gold arch" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/motion.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <svg class="shapes" width="0" height="0" aria-hidden="true">
+      <symbol id="arch" viewBox="0 0 800 440" overflow="visible">
+        <path
+          vector-effect="non-scaling-stroke"
+          d="M.5 440C.5 250 130 175 260 110 340 70 385 45 400 0c15 45 60 70 140 110 130 65 259.5 140 259.5 330"
+        />
+      </symbol>
+      <symbol id="emblem-arch" viewBox="0 0 800 1000" overflow="visible">
+        <path
+          d="M20 980V440C20 250 140 175 265 110 342 70 385 45 400 10c15 35 58 60 135 100 125 65 245 140 245 330v540z"
+        />
+      </symbol>
+      <symbol id="star" viewBox="0 0 40 40">
+        <path d="M10 10h20v20H10z" />
+        <path d="M10 10h20v20H10z" transform="rotate(45 20 20)" />
+      </symbol>
+    </svg>
+    <header class="top">
+      <a class="brand" href="#main"
+        ><svg class="mark" viewBox="0 0 800 1000" aria-hidden="true">
+          <use class="emblem-line" href="#emblem-arch" />
+          <use href="#star" x="250" y="380" width="300" height="300" /></svg
+        ><span>Arihna</span></a
+      >
+      <nav aria-label="Main">
+        <a href="#name">The name</a><a href="#privacy">Privacy</a><a href="#beta">Beta</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="threshold">
+        <div class="stage">
+          <div class="grid" aria-hidden="true"></div>
+          <div class="grid grid-lit" aria-hidden="true"></div>
+          <div class="arch">
+            <div class="doorway">
+              <svg class="arch-top" viewBox="0 0 800 440" aria-hidden="true">
+                <use class="arch-fill" href="#arch" />
+                <use class="arch-line" href="#arch" />
+              </svg>
+            </div>
+            <div class="arch-body">
+              <p class="name" lang="ar" dir="rtl">أَرِحْنَا</p>
+              <h1>Salah as rest, not a task.</h1>
+              <p class="lead">Arihna is a gentle, private and free salah tracking app.</p>
+              <a
+                class="button"
+                href="https://forms.gle/Pi5w1Kf6HLFuKyq36"
+                target="_blank"
+                rel="noopener"
+                >Join the beta</a
+              >
+              <p class="note">The beta starts in January, in sha Allah.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="saying">
+        <div class="stage">
+          <div class="saying-text">
+            <blockquote><p>“Give us rest through it.”</p></blockquote>
+            <p>
+              These are the words of the Prophet <span class="salawat" lang="ar">ﷺ</span> to Bilal,
+              about salah. Arihna (<span class="inline-ar" lang="ar" dir="rtl">أَرِحْنَا</span>) means
+              “give us rest”, and the app is built around that one idea.
+            </p>
+          </div>
+          <img
+            class="saying-picture"
+            src="/src/prayer-room.webp"
+            width="1344"
+            height="756"
+            decoding="async"
+            alt="A person sitting on a prayer mat in a sunlit room, facing an arched window that looks out on a lake and mountains."
+          />
+        </div>
+        <span class="landing" id="name"></span>
+      </section>
+      <section id="privacy" class="privacy">
+        <div class="pinned-title"><h2>We care about your privacy.</h2></div>
+        <p class="privacy-intro">
+          This website keeps the same promise. It sets no cookies and uses no analytics.
+        </p>
+        <div class="road">
+          <svg
+            class="road-line"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              vector-effect="non-scaling-stroke"
+              d="M50 0C50 6.25 62 6.25 62 12.5C62 25.0 38 25.0 38 37.5C38 50.0 62 50.0 62 62.5C62 75.0 38 75.0 38 87.5C38 93.75 50 93.75 50 100"
+            />
+          </svg>
+          <span class="road-trail" aria-hidden="true"></span
+          ><svg class="walker" viewBox="5 5 30 30" aria-hidden="true">
+            <use href="#star" width="40" height="40" />
+          </svg>
+          <ol>
+            <li class="stop">
+              <svg class="marker" viewBox="5 5 30 30" aria-hidden="true">
+                <use href="#star" width="40" height="40" />
+              </svg>
+              <div class="stop-card">
+                <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+                  <path class="ink" pathLength="1" d="M118 78 190 48v84l-72-30z" />
+                  <path class="ink" pathLength="1" d="M132 108l9 30h17l-8-23" />
+                  <path class="ink faint" pathLength="1" d="M206 72q15 18 0 36M222 60q25 30 0 60" />
+                  <path class="ink bold" pathLength="1" d="M98 146 230 32" />
+                </svg>
+                <div class="stop-title">
+                  <span class="number" aria-hidden="true">01</span>
+                  <h3>No ads</h3>
+                </div>
+                <p>There are none anywhere in the app.</p>
+              </div>
+            </li>
+            <li class="stop">
+              <svg class="marker" viewBox="5 5 30 30" aria-hidden="true">
+                <use href="#star" width="40" height="40" />
+              </svg>
+              <div class="stop-card">
+                <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+                  <path class="ink faint" pathLength="1" d="M100 34H232a4 4 0 0 1 4 4V130" />
+                  <path
+                    class="ink"
+                    pathLength="1"
+                    d="M92 50H212a4 4 0 0 1 4 4V142a4 4 0 0 1-4 4H92a4 4 0 0 1-4-4V54a4 4 0 0 1 4-4z"
+                  />
+                  <path
+                    class="ink"
+                    pathLength="1"
+                    d="M130.500 66a12 12 0 1 1 0 24 12 12 0 0 1 0-24z"
+                  />
+                  <path
+                    class="ink"
+                    pathLength="1"
+                    d="M108 115V112C108 101 118 95 130.500 95S153 101 153 112V115z"
+                  />
+                  <path class="ink" pathLength="1" d="M164 72h36M164 90h36M164 108h36" />
+                  <path class="ink" pathLength="1" d="M104 130h96" />
+                  <path class="ink gap last" pathLength="1" d="M86 160 240 24" />
+                  <path class="ink bold last" pathLength="1" d="M86 160 240 24" />
+                </svg>
+                <div class="stop-title">
+                  <span class="number" aria-hidden="true">02</span>
+                  <h3>No account</h3>
+                </div>
+                <p>There is nothing to sign up for. Open the app and begin.</p>
+              </div>
+            </li>
+            <li class="stop">
+              <svg class="marker" viewBox="5 5 30 30" aria-hidden="true">
+                <use href="#star" width="40" height="40" />
+              </svg>
+              <div class="stop-card">
+                <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+                  <path class="ink bold" pathLength="1" d="M86 78q74 66 148 0" />
+                  <path
+                    class="ink"
+                    pathLength="1"
+                    d="M106 97 94 114M136 110l-6 20M184 110l6 20M214 97l12 17"
+                  />
+                  <path class="ink faint" pathLength="1" d="M92 58q68-42 136 0" />
+                </svg>
+                <div class="stop-title">
+                  <span class="number" aria-hidden="true">03</span>
+                  <h3>No tracking</h3>
+                </div>
+                <p>The app does not watch what you do or report it to anyone.</p>
+              </div>
+            </li>
+            <li class="stop">
+              <svg class="marker" viewBox="5 5 30 30" aria-hidden="true">
+                <use href="#star" width="40" height="40" />
+              </svg>
+              <div class="stop-card">
+                <svg class="art" viewBox="0 0 320 180" aria-hidden="true">
+                  <path
+                    class="ink"
+                    pathLength="1"
+                    d="M138 16h44a14 14 0 0 1 14 14v120a14 14 0 0 1-14 14h-44a14 14 0 0 1-14-14V30a14 14 0 0 1 14-14z"
+                  />
+                  <path
+                    class="ink bold"
+                    pathLength="1"
+                    d="M146 84h28a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-28a4 4 0 0 1-4-4V88a4 4 0 0 1 4-4z"
+                  />
+                  <path class="ink bold" pathLength="1" d="M150 84v-9a10 10 0 0 1 20 0v9" />
+                  <path
+                    class="ink faint"
+                    pathLength="1"
+                    d="M100 58q-22 32 0 64M220 58q22 32 0 64"
+                  />
+                </svg>
+                <div class="stop-title">
+                  <span class="number" aria-hidden="true">04</span>
+                  <h3>Nothing leaves your phone</h3>
+                </div>
+                <p>Whatever you keep in Arihna is stored on your phone and stays there.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section class="beta">
+        <div class="stage">
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="screen-layer">
+                <svg viewBox="0 0 800 1000">
+                  <use class="emblem-line" href="#emblem-arch" />
+                  <use href="#star" x="250" y="380" width="300" height="300" />
+                </svg>
+                <p lang="ar" dir="rtl">أَرِحْنَا</p>
+              </div>
+              <div class="screen-layer screen-lit">
+                <svg viewBox="0 0 800 1000">
+                  <use class="emblem-line" href="#emblem-arch" />
+                  <use href="#star" x="250" y="380" width="300" height="300" />
+                </svg>
+                <p lang="ar" dir="rtl">أَرِحْنَا</p>
+              </div>
+              <span class="camera"></span>
+            </div>
+          </div>
+          <div class="beta-text">
+            <h2>Be first to try <strong>Arihna</strong></h2>
+            <form
+              action="https://docs.google.com/forms/d/e/1FAIpQLScfd9L1jxcyf4xskbO6kHWHpLBKbR6PBRTif5H7w2K3XAl49g/viewform"
+              method="get"
+              target="_blank"
+              rel="noopener"
+            >
+              <input type="hidden" name="usp" value="pp_url" />
+              <label for="email">Your Gmail address</label>
+              <div class="field">
+                <input
+                  id="email"
+                  name="entry.1475625274"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@gmail.com"
+                  pattern="[A-Za-z0-9._%+\-]+@gmail\.com"
+                  title="Please enter a Gmail address, like name@gmail.com"
+                  required
+                /><button class="button" type="submit">Join the beta</button>
+              </div>
+            </form>
+            <p class="note">This opens our short Google form with your address filled in.</p>
+          </div>
+        </div>
+        <span class="landing" id="beta"></span>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot">
+        <ul>
+          <li>
+            <a href="https://github.com/arihna-app" target="_blank" rel="noopener"
+              ><svg viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+                /></svg
+              ><span class="on-wide">GitHub Organization</span
+              ><span class="on-phone">GitHub Org.</span></a
+            >
+          </li>
+          <li>
+            <a href="https://www.instagram.com/arihna.app/" target="_blank" rel="noopener"
+              ><svg viewBox="0 0 16 16" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="1" y="1" width="14" height="14" rx="4" />
+                  <circle cx="8" cy="8" r="3.2" />
+                </g>
+                <circle cx="12" cy="4" r="1" /></svg
+              >Follow us on Instagram</a
+            >
+          </li>
+        </ul>
+        <svg class="wordmark" viewBox="-8 -223 852 231" aria-hidden="true"><text>Arihna</text></svg>
+      </div>
+    </footer>
+  </body>
+</html>
